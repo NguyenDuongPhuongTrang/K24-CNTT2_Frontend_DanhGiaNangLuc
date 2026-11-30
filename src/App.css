@@ -1,4 +1,5 @@
 /* HOAN_THIEN: viết CSS cho bài làm tại đây (hoặc tách thành nhiều tệp CSS nhỏ). */
+/* Reset */
 * {
     margin: 0;
     padding: 0;
@@ -12,9 +13,20 @@ body {
     font-size: 14px;
 }
 
-button {
+button,
+input,
+select {
     font-family: inherit;
+    font-size: inherit;
+}
+
+button {
     cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
 }
 
 /* Header */
@@ -38,10 +50,10 @@ button {
 /* Main */
 .main {
     max-width: 1068px;
-    margin: 25px auto 0;
+    margin: 25px auto;
+    min-height: 300px;
 }
 
-/* Page heading */
 .page-heading {
     display: flex;
     justify-content: space-between;
@@ -49,25 +61,27 @@ button {
     margin-bottom: 3px;
 }
 
-.page-heading h1 {
+.page-heading h1,
+.form-title {
     font-size: 24px;
     font-weight: 700;
 }
 
-.add-button {
+.add-button,
+.submit-button {
     background-color: #bd1717;
     color: white;
     border: none;
     border-radius: 7px;
     padding: 10px 16px;
-    font-size: 14px;
 }
 
-.add-button:hover {
+.add-button:hover,
+.submit-button:hover {
     background-color: #a31313;
 }
 
-/* Table */
+/* Product Table */
 .table-container {
     width: 100%;
     overflow-x: auto;
@@ -88,7 +102,6 @@ button {
 
 .product-table th {
     font-weight: 600;
-    color: #1f2937;
     padding: 11px 12px;
     border-bottom: 1px solid #dfe3e8;
     white-space: nowrap;
@@ -124,11 +137,9 @@ button {
     color: #4b5563;
 }
 
-/* Stock */
 .out-of-stock {
     color: #dc2626;
     font-weight: 500;
-    white-space: nowrap;
 }
 
 /* Action buttons */
@@ -164,6 +175,232 @@ button {
     background-color: #fef2f2;
 }
 
+/* Loading / Error / Empty */
+.loading,
+.empty-state {
+    padding: 35px 20px;
+    text-align: center;
+    background-color: white;
+    border-radius: 8px;
+    color: #64748b;
+}
+
+.error-message {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.retry-button {
+    margin-top: 12px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    background-color: #bd1717;
+    color: white;
+}
+
+.retry-button:hover {
+    background-color: #a31313;
+}
+
+/* Product Form */
+
+.product-form {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.form-title {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto 20px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #bd1717;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+
+/* Field errors */
+.field-error-name,
+.field-error-sku,
+.field-error-category,
+.field-error-price,
+.field-error-stock {
+    display: block;
+    margin-top: 6px;
+    color: #dc2626;
+    font-size: 13px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.back-button {
+    padding: 10px 16px;
+    background-color: white;
+    color: #374151;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.back-button:hover {
+    background-color: #f3f4f6;
+}
+
+/* Confirm Dialog */
+.dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.confirm-dialog {
+    width: 100%;
+    max-width: 420px;
+    background-color: white;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.confirm-dialog h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.confirm-dialog p {
+    line-height: 1.6;
+    color: #4b5563;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.confirm-no,
+.confirm-yes {
+    padding: 9px 17px;
+    border-radius: 6px;
+}
+
+.confirm-no {
+    background-color: white;
+    border: 1px solid #cbd5e1;
+}
+
+.confirm-yes {
+    background-color: #dc2626;
+    border: 1px solid #dc2626;
+    color: white;
+}
+
+.confirm-yes:hover {
+    background-color: #b91c1c;
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    top: 65px;
+    right: 25px;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #166534;
+    color: white;
+    padding: 13px 18px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    animation: toast-show 0.25s ease;
+}
+
+.toast-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: white;
+    color: #166534;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.toast button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 20px;
+    margin-left: 8px;
+}
+
+@keyframes toast-show {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 /* Responsive Mobile */
 @media screen and (max-width: 767px) {
     .header-content {
@@ -179,7 +416,8 @@ button {
         margin-bottom: 15px;
     }
 
-    .page-heading h1 {
+    .page-heading h1,
+    .form-title {
         font-size: 21px;
     }
 
@@ -189,7 +427,6 @@ button {
         white-space: nowrap;
     }
 
-    /* Ẩn tiêu đề bảng */
     .product-table thead {
         display: none;
     }
@@ -206,7 +443,6 @@ button {
         background: transparent;
     }
 
-    /* Mỗi sản phẩm là một card */
     .product-table tbody tr {
         display: block;
         width: 100%;
@@ -233,7 +469,6 @@ button {
         border-bottom: none;
     }
 
-    /* Hiển thị tên cột trên mobile */
     .product-table td::before {
         content: attr(data-label);
         font-weight: 600;
@@ -245,16 +480,27 @@ button {
     .action-buttons {
         justify-content: flex-end;
     }
+
+    .product-form {
+        padding: 18px;
+    }
+
+    .toast {
+        top: 60px;
+        left: 12px;
+        right: 12px;
+        justify-content: space-between;
+    }
 }
 
-/* Small mobile */
 @media screen and (max-width: 375px) {
     .main {
         margin-left: 12px;
         margin-right: 12px;
     }
 
-    .page-heading h1 {
+    .page-heading h1,
+    .form-title {
         font-size: 19px;
     }
 
@@ -265,6 +511,27 @@ button {
 
     .product-table td {
         font-size: 13px;
+    }
+}
+
+
+@media (max-width: 767px) {
+    .product-form {
+        max-width: 100%;
+        padding: 20px 16px;
+    }
+
+    .form-title {
+        max-width: 100%;
+        font-size: 21px;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .form-actions button {
+        flex: 1;
     }
 }
 

@@ -1,6 +1,6 @@
-import ProductRow from "./ProductRow";
+import ProductRow from './ProductRow';
 
-function ProductTable({ products, categoryNames }) {
+function ProductTable({ products, categories, onEdit, onDelete }) {
     return (
         <div className="table-container">
             <table className="product-table">
@@ -21,7 +21,9 @@ function ProductTable({ products, categoryNames }) {
                         <ProductRow
                             key={product.id}
                             product={product}
-                            categoryNames={categoryNames}
+                            categories={categories}
+                            onEdit={onEdit}
+                            onDelete={onDelete}
                         />
                     ))}
                 </tbody>
